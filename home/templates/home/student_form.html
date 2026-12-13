@@ -1,0 +1,33 @@
+
+{% extends 'home/base.html' %}
+
+{% block title %}Student Form{% endblock %}
+
+{% block content %}
+
+<div class="form-box">
+    <h2>{{ heading }}</h2>
+
+    <form method="post" enctype="multipart/form-data" id="student-form">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        {% if student.photo %}
+            <p>Current Photo:</p>
+            <img src="{{ student.photo.url }}" width="120" alt="Current student photo">
+        {% endif %}
+
+        <p>Photo Preview:</p>
+        <img id="photo-preview"
+             src=""
+             alt="Photo preview"
+             style="display:none;width:120px;height:120px;object-fit:cover;">
+
+        <button type="submit">Save Student</button>
+        <a href="{% url 'student_list' %}">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}
+

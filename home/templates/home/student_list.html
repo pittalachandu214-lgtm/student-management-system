@@ -1,0 +1,95 @@
+
+{% extends 'home/base.html' %}
+
+{% block title %}Student List{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+    <div>
+        <h2>Student List</h2>
+        <p>Manage all registered students</p>
+    </div>
+
+    <div>
+        <a href="{% url 'student_create' %}" class="btn">
+            + Add Student
+        </a>
+
+        <a href="{% url 'export_students' %}" class="btn">
+            Export to Excel
+        </a>
+    </div>
+</div>
+
+<form method="GET">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search students..."
+        value="{{ request.GET.search }}"
+    >
+    <button type="submit" class="btn">Search</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>Phone</th>
+            <th>Course</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.age }}</td>
+            <td>{{ student.phone }}</td>
+            <td>
+                {% if student.course %}
+                    {{ student.course.name }}
+                {% else %}
+                    Not Assigned
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'student_detail' student.id %}">View</a>
+                <a href="{% url 'student_update' student.id %}">Edit</a>
+                <a href="{% url 'student_delete' student.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">No students found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if students.has_other_pages %}
+<div class="pagination">
+
+    {% if students.has_previous %}
+        <a href="?page={{ students.previous_page_number }}&search={{ request.GET.search }}">Previous</a>
+    {% endif %}
+
+    <span>Page {{ students.number }} of {{ students.paginator.num_pages }}</span>
+
+    {% if students.has_next %}
+        <a href="?page={{ students.next_page_number }}&search={{ request.GET.search }}">Next</a>
+    {% endif %}
+
+</div>
+{% endif %}
+
+{% endblock %}
+
+

@@ -1,0 +1,31 @@
+
+{% extends 'home/base.html' %}
+
+{% block title %}Student Details{% endblock %}
+
+{% block content %}
+
+<div class="card detail-card">
+    <h2>Student Details</h2>
+
+    {% if student.photo %}
+        <img src="{{ student.photo.url }}" class="student-photo" alt="Student photo">
+    {% endif %}
+
+    <p><strong>Name:</strong> {{ student.name }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Age:</strong> {{ student.age }}</p>
+    <p><strong>Phone:</strong> {{ student.phone }}</p>
+    <p><strong>Course:</strong> {{ student.course|default:"Not assigned" }}</p>
+    <p><strong>Registered:</strong> {{ student.created_at|date:"d-m-Y" }}</p>
+
+    {% if student.resume %}
+        <p><a href="{{ student.resume.url }}" target="_blank">Download Resume</a></p>
+    {% endif %}
+
+    <a href="{% url 'student_update' student.pk %}" class="btn">Edit Student</a>
+    <a href="{% url 'student_list' %}">Back to Students</a>
+</div>
+
+{% endblock %}
+
